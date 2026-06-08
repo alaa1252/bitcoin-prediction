@@ -1,4 +1,4 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify , render_template
 from flask_cors import CORS
 import joblib
 import numpy as np
@@ -226,6 +226,10 @@ def forex_features(symbol="USDILS=X"):
 # =====================
 # ROUTES
 # =====================
+@app.route('/')
+def home():
+    return render_template('index.html')
+
 @app.route("/health")
 def health():
     return jsonify({"status": "ok", "time": datetime.now(timezone.utc).isoformat()})
