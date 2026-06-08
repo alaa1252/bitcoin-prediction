@@ -269,7 +269,7 @@
                 <i class="fab fa-bitcoin"></i>
                 <h1>CURRENSEE</h1>
             </div>
-
+            <div class="time-info" id="current-time"></div>
         </header>
         
         <div class="refresh-info">
@@ -285,7 +285,6 @@
             <div class="tab" data-tab="jodils">JOD-ILS</div>
         </div>
         
-        <!-- BTC Page -->
         <div class="page active" id="btc-page">
             <div class="dashboard">
                 <div class="card">
@@ -339,7 +338,6 @@
             </div>
         </div>
         
-        <!-- USD-ILS Page -->
         <div class="page" id="usdils-page">
             <div class="dashboard">
                 <div class="card">
@@ -389,7 +387,6 @@
             </div>
         </div>
         
-        <!-- JOD-ILS Page -->
         <div class="page" id="jodils-page">
             <div class="dashboard">
                 <div class="card">
@@ -441,8 +438,8 @@
     </div>
 
     <script>
-        // Configuration
-        const API_BASE = "http://localhost:5000";
+        // Configuration - Set to empty string for clean environment-agnostic relative routing
+        const API_BASE = "";
         const REFRESH_INTERVAL = 30000; // 30 seconds
         
         // API Endpoints
@@ -463,8 +460,6 @@
 
         // Chart instances
         let charts = {};
-        let refreshCountdown = 30;
-        let countdownInterval;
 
         // Tab functionality
         document.querySelectorAll('.tab').forEach(tab => {
@@ -496,10 +491,11 @@
                 month: '2-digit',
                 day: '2-digit'
             };
-            document.getElementById('current-time').textContent = now.toLocaleString('en-US', options);
+            const timeElement = document.getElementById('current-time');
+            if (timeElement) {
+                timeElement.textContent = now.toLocaleString('en-US', options);
+            }
         }
-
-       
 
         // API fetch with error handling
         async function fetchData(url, retries = 2) {
@@ -748,8 +744,11 @@
 
         // Show error state
         function showError(currency) {
-            document.getElementById(`${currency}-prediction`).textContent = 'Error';
-            document.getElementById(`${currency}-prediction`).className = 'prediction-value';
+            const predElement = document.getElementById(`${currency}-prediction`);
+            if (predElement) {
+                predElement.textContent = 'Error';
+                predElement.className = 'prediction-value';
+            }
             
             // Hardcode accuracy for JOD-ILS even in error state
             if (currency === 'jodils') {
@@ -774,7 +773,6 @@
                 loadCurrencyData('usdils'),
                 loadCurrencyData('jodils')
             ]);
-            startCountdown();
         }
 
         // Initialize app
